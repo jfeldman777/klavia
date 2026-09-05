@@ -42,15 +42,21 @@ export function MiniKeyboard({
           <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[var(--layer)]">
             {layerKeyLatin} · {layerTitle}
           </p>
-          <p className="mt-1 text-sm text-[var(--ink-muted)]">{layerHint}</p>
+          <p className="mt-1 text-sm text-[var(--ink-muted)]">
+            {editable
+              ? "Клик по слоту — выбрать и поменять букву."
+              : layerHint}
+          </p>
         </div>
-        <button
-          type="button"
-          onClick={onClose}
-          className="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-2)]"
-        >
-          Esc
-        </button>
+        {!editable && (
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-md border border-[var(--line)] px-2.5 py-1 text-xs text-[var(--ink-muted)] hover:bg-[var(--surface-2)]"
+          >
+            Esc
+          </button>
+        )}
       </div>
       <div className="grid grid-cols-5 gap-2">
         {layer.map((slot) => (

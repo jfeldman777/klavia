@@ -47,6 +47,12 @@ export default function Home() {
               Собрать раскладку
             </a>
             <a
+              href="#mini"
+              className="inline-flex h-11 items-center rounded-md border border-[var(--layer-line)] bg-[var(--layer-bg)] px-5 text-sm text-[var(--layer)] transition hover:brightness-110"
+            >
+              Миниклавиатура
+            </a>
+            <a
               href="#install"
               className="inline-flex h-11 items-center rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-5 text-sm text-[var(--ink)] transition hover:bg-[var(--surface-3)]"
             >

@@ -104,8 +104,13 @@ export function KeyCap({
           styles.text,
         )}
       >
-        {kind === "layer" ? "⋯" : (letter ?? "·")}
+        {kind === "layer" ? "Q+" : (letter ?? "·")}
       </span>
+      {kind === "layer" && (
+        <span className="pointer-events-none absolute bottom-1 left-1.5 font-[family-name:var(--font-mono)] text-[8px] tracking-wide text-[var(--layer)] opacity-80">
+          мини
+        </span>
+      )}
       {styles.dot && (
         <span
           className={cn(

@@ -308,7 +308,49 @@ export function LayoutEditor() {
         onSelect={handleSelectKey}
       />
 
-      {klavia && selectedId === activeLayerKey && (
+      {klavia && (
+      <section
+        id="mini"
+        className="scroll-mt-8 rounded-2xl border border-[var(--layer-line)] bg-[var(--layer-bg)]/40 p-4 sm:p-5"
+      >
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.18em] text-[var(--layer)]">
+              {script === "he" ? "Концевые формы" : "Оставшаяся часть"}
+            </p>
+            <h3 className="mt-1 font-[family-name:var(--font-display)] text-xl text-[var(--ink)]">
+              {script === "he"
+                ? "Миниклавиатура · J → буква"
+                : "Миниклавиатура · Q → цифра"}
+            </h3>
+            <p className="mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">
+              {script === "he" ? (
+                <>
+                  Концевые буквы. Нажмите{" "}
+                  <span className="text-[var(--layer)]">J</span>, затем K M N F
+                  C, или кликните слот ниже.
+                </>
+              ) : (
+                <>
+                  Эти буквы без прямого совпадения с EN. Нажмите{" "}
+                  <span className="text-[var(--layer)]">Q</span>, затем цифру,
+                  или кликните слот ниже, чтобы править соответствие.
+                </>
+              )}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setSelectedId(activeLayerKey);
+              setLayerOpen(true);
+            }}
+            className="rounded-md border border-[var(--layer-line)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--layer)] hover:brightness-110"
+          >
+            Выбрать клавишу{" "}
+            {ALL_KEYS.find((k) => k.id === activeLayerKey)?.latin ?? "Q"}
+          </button>
+        </div>
         <div className="grid gap-4 lg:grid-cols-[1.2fr_1fr]">
           <MiniKeyboard
             open
@@ -324,11 +366,14 @@ export function LayoutEditor() {
                 ? "J, затем K M N F C. Esc — закрыть."
                 : "Нажмите цифру или кликните букву. Esc — закрыть."
             }
-            onClose={() => setSelectedId(script === "he" ? "KeyA" : "KeyO")}
+            onClose={() => undefined}
             onPick={() => undefined}
             editable
             selectedShortcut={selectedLayerShortcut}
-            onSelectSlot={setSelectedLayerShortcut}
+            onSelectSlot={(shortcut) => {
+              setSelectedLayerShortcut(shortcut);
+              setSelectedId(activeLayerKey);
+            }}
           />
           <LayerLetterEditor
             shortcut={selectedLayerShortcut}
@@ -342,6 +387,24 @@ export function LayoutEditor() {
             onAssign={assignLayerLetter}
           />
         </div>
+        <ul className="mt-4 flex flex-wrap gap-2">
+          {layer.map((slot) => (
+            <li
+              key={slot.shortcut}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--layer-line)] bg-[var(--surface)] px-2.5 py-1 font-[family-name:var(--font-mono)] text-sm text-[var(--layer)]"
+            >
+              <span className="text-[var(--ink-faint)]">
+                {ALL_KEYS.find((k) => k.id === activeLayerKey)?.latin ?? "Q"}
+                {slot.shortcut}
+              </span>
+              <span aria-hidden>→</span>
+              <span className="font-[family-name:var(--font-display)] text-base">
+                {slot.letter}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </section>
       )}
 
       {klavia && (missing.length > 0 || duplicates.size > 0) && (
