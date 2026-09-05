@@ -421,8 +421,8 @@ export const SCRIPTS: Record<ScriptId, ScriptProfile> = {
     defaultLayout: DEFAULT_LAYOUT,
     defaultLayer: DEFAULT_LAYER,
     alphabet: CYRILLIC_ALPHABET,
-    storageKey: "sovpad-layout-v5",
-    layerStorageKey: "sovpad-layer-v5",
+    storageKey: "sovpad-layout-v6",
+    layerStorageKey: "sovpad-layer-v6",
     layerHint: "Q → цифра",
   },
   he: {
@@ -441,6 +441,22 @@ export const SCRIPTS: Record<ScriptId, ScriptProfile> = {
 export const STORAGE_KEY = SCRIPTS.ru.storageKey;
 export const LAYER_STORAGE_KEY = SCRIPTS.ru.layerStorageKey;
 
+/** Слияние: заблокированные дефолты всегда побеждают. */
+export function mergeWithDefaults(
+  defaultLayout: Record<KeyId, KeyMapping>,
+  saved?: Partial<Record<KeyId, KeyMapping>> | null,
+): Record<KeyId, KeyMapping> {
+  const base = cloneLayout(defaultLayout);
+  if (!saved) return base;
+  for (const key of ALL_KEYS) {
+    const def = defaultLayout[key.id];
+    const prev = saved[key.id];
+    if (!prev) continue;
+    if (def?.locked) continue;
+    base[key.id] = { ...prev };
+  }
+  return base;
+}
 export function cloneLayer(
   layer: LayerSlot[] = DEFAULT_LAYER,
 ): LayerSlot[] {

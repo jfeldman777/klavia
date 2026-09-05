@@ -22,6 +22,7 @@ import {
   SEMI_HOMOGLYPHS,
   cloneLayer,
   cloneLayout,
+  mergeWithDefaults,
   duplicateLetters,
   kindForLatinLetter,
   layerKeyId,
@@ -53,12 +54,18 @@ function loadScriptState(id: ScriptId): {
   try {
     const raw = localStorage.getItem(profile.storageKey);
     if (raw) {
-      const parsed = JSON.parse(raw) as Record<KeyId, KeyMapping>;
-      layout = cloneLayout({ ...profile.defaultLayout, ...parsed });
+      const parsed = JSON.parse(raw) as Partial<Record<KeyId, KeyMapping>>;
+      layout = mergeWithDefaults(profile.defaultLayout, parsed);
     }
     const layerRaw = localStorage.getItem(profile.layerStorageKey);
     if (layerRaw) {
-      layer = cloneLayer(JSON.parse(layerRaw) as LayerSlot[]);
+      const parsedLayer = JSON.parse(layerRaw) as LayerSlot[];
+      // RU: drop stale layer that still parks Б on Q-slot
+      if (id === "ru" && parsedLayer.some((s) => s.letter === "Б")) {
+        layer = cloneLayer(profile.defaultLayer);
+      } else {
+        layer = cloneLayer(parsedLayer);
+      }
     }
   } catch {
     /* ignore */
@@ -220,6 +227,8 @@ export function LayoutEditor() {
   }, [selectedId]);
 
   const reset = () => {
+    localStorage.removeItem(profile.storageKey);
+    localStorage.removeItem(profile.layerStorageKey);
     setLayout(cloneLayout(profile.defaultLayout));
     setLayer(cloneLayer(profile.defaultLayer));
     setSelectedId(script === "he" ? "KeyA" : "KeyO");
