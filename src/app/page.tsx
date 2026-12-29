@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import { LayoutEditor } from "@/components/layout-editor/layout-editor";
+import { TELEGRAM_CHANNEL_URL } from "@/components/telegram-channel";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://jfeldman777.github.io/klavia/" },
+};
 
 export default function Home() {
   return (
@@ -9,12 +15,23 @@ export default function Home() {
         <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.28em] text-[var(--ink-faint)]">
           раскладка · совпад
         </p>
-        <a
-          href="#editor"
-          className="text-sm text-[var(--accent)] underline-offset-4 hover:underline"
-        >
-          К пяти раскладкам
-        </a>
+        <nav aria-label="Навигация" className="flex flex-wrap items-center justify-end gap-x-5 gap-y-1">
+          <a
+            href="#editor"
+            className="text-sm text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            К пяти раскладкам
+          </a>
+          <a
+            href={TELEGRAM_CHANNEL_URL}
+            target="_blank"
+            rel="me noopener"
+            title="Инженер-философия | Яков Фельдман"
+            className="tg-nav text-sm font-semibold text-[var(--accent)] underline-offset-4 hover:underline"
+          >
+            Telegram-канал
+          </a>
+        </nav>
       </header>
 
       <main className="relative z-10 mx-auto flex w-full max-w-6xl flex-1 flex-col px-5 pb-20 pt-10 sm:px-8 sm:pt-14">

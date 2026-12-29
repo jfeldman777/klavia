@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, JetBrains_Mono, Unbounded, Noto_Sans_Hebrew } from "next/font/google";
+import { TelegramChannel } from "@/components/telegram-channel";
 import "./globals.css";
 
 const display = Unbounded({
@@ -38,7 +39,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="ru"
       className={`${display.variable} ${body.variable} ${mono.variable} ${hebrew.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <TelegramChannel />
+      </body>
     </html>
   );
 }
