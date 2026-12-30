@@ -39,6 +39,8 @@ jobs:
             ls -la
             exit 1
           fi
+      - name: Rebuild the sitemap
+        run: node scripts/sitemap.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

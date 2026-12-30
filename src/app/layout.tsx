@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Manrope, JetBrains_Mono, Unbounded, Noto_Sans_Hebrew } from "next/font/google";
 import { TelegramChannel } from "@/components/telegram-channel";
 import "./globals.css";
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         {children}
         <TelegramChannel />
+        <Script src="https://jfeldman777.github.io/v-worlds/pulse.js" strategy="afterInteractive" />
       </body>
     </html>
   );
